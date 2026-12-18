@@ -217,14 +217,19 @@
 <section class="section" id="trust">
   <div class="wrap">
     <h2>Built for the people who audit vendors.</h2>
-    <p class="section-sub">Everything a security review or procurement checklist asks for is public: a versioned JSON contract, a checksummed download path, and a written coverage boundary.</p>
+    <p class="section-sub">Everything a security review or procurement checklist asks for is public: a versioned JSON contract, a signed and checksummed download path, and a written coverage boundary.</p>
     <div class="grid-3">
       <div class="card">
         <h3>Verify your download</h3>
         <p>Every release publishes <code>checksums.txt</code> (SHA-256). Verify before you run:</p>
         <pre class="mini-code">sha256sum -c checksums.txt        # Linux/macOS
 Get-FileHash fixsession-*.zip -Algorithm SHA256   # Windows PowerShell</pre>
-        <p class="fineprint">The demo kit on this page carries its own hash: <code>demo/demo-sessions.zip.sha256</code>, refreshed together with the kit.</p>
+        <p>Integrity is not authenticity. Every release asset also carries a Sigstore signature (<code>*.sigstore.json</code>) produced by the release workflow &mdash; no long-lived signing key, logged in the public transparency log:</p>
+        <pre class="mini-code">cosign verify-blob fixsession-v1.0.0-x86_64-pc-windows-msvc.zip \
+  --bundle fixsession-v1.0.0-x86_64-pc-windows-msvc.zip.sigstore.json \
+  --certificate-identity-regexp '^https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com</pre>
+        <p class="fineprint">The demo kit on this page carries its own hash: <code>demo/demo-sessions.zip.sha256</code>, refreshed together with the kit. Bundles verify offline; the identity above pins signatures to this repository&rsquo;s CI.</p>
       </div>
       <div class="card">
         <h3>Versioned JSON contract</h3>
@@ -233,7 +238,7 @@ Get-FileHash fixsession-*.zip -Algorithm SHA256   # Windows PowerShell</pre>
           <a class="btn btn-ghost btn-sm" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/blob/main/schema/report-v1.schema.json">report-v1.schema.json</a>
           <a class="btn btn-ghost btn-sm" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/blob/main/schema/config-v1.schema.json">config-v1.schema.json</a>
         </div>
-        <p class="fineprint">1.x releases keep the schema backwards-compatible; breaking changes change the major version and the file name.</p>
+        <p class="fineprint">Worked examples &mdash; the raw JSON behind the three HTML reports above: <a href="reports/report-pass.json">report-pass.json</a> &middot; <a href="reports/report-fail.json">report-fail.json</a> &middot; <a href="reports/report-inconclusive.json">report-inconclusive.json</a>. 1.x releases keep the schema backwards-compatible; breaking changes change the major version and the file name.</p>
       </div>
       <div class="card">
         <h3>Coverage, written down</h3>

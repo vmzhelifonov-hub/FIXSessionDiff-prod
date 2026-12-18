@@ -101,6 +101,8 @@ breaking
 - [`report-fail.html` — exit 1, two breaking findings](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/reports/report-fail.html)
 - [`report-inconclusive.html` — exit 2, fails closed](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/reports/report-inconclusive.html)
 
+The same three reports as raw JSON, ready for pipeline validation: [`report-pass.json`](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/reports/report-pass.json) · [`report-fail.json`](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/reports/report-fail.json) · [`report-inconclusive.json`](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/reports/report-inconclusive.json). Note the INCONCLUSIVE shape: `completeness=complete` (every message was seen) with `unresolved=1` (one difference the tool refuses to guess about) — failing closed, not shrugging.
+
 ## Performance — measured, not promised
 
 Shipped v1.0.0 binary (Windows x64) on an AMD Ryzen 5 5500U laptop, 16 GB RAM. Identical order-session pairs, one order per symbol, peak memory sampled at 20 Hz:
@@ -118,7 +120,17 @@ v1.0 is tuned for session-sized captures. Memory grows linearly (~30 KB per orde
 
 - **JSON contract**: the report format and the pipeline config are published JSON Schemas — [`schema/report-v1.schema.json`](schema/report-v1.schema.json), [`schema/config-v1.schema.json`](schema/config-v1.schema.json). 1.x releases keep them backwards-compatible.
 - **Coverage boundary**: what is compared, which differences are administrative noise, where the tool fails closed, and the venue behaviours that stay opaque by design — all written down in [COVERAGE.md](COVERAGE.md).
-- **Verify your download**: every release ships `checksums.txt` (SHA-256). `sha256sum -c checksums.txt` (Linux/macOS) or `Get-FileHash fixsession-*.zip -Algorithm SHA256` (PowerShell). The auto-refreshed demo kit carries its own `demo/demo-sessions.zip.sha256`.
+- **Verify your download (integrity)**: every release ships `checksums.txt` (SHA-256). `sha256sum -c checksums.txt` (Linux/macOS) or `Get-FileHash fixsession-*.zip -Algorithm SHA256` (PowerShell). The auto-refreshed demo kit carries its own `demo/demo-sessions.zip.sha256`.
+- **Verify your download (authenticity)**: a checksum only proves the file is the one you downloaded — it does not prove who produced it. Every release asset therefore carries a Sigstore signature bundle (`*.sigstore.json`), produced keylessly by the release workflow and logged in the public Sigstore transparency log: there is no long-lived signing key to trust, and the signature is pinned to this repository's CI identity. Verify with [`cosign`](https://github.com/sigstore/cosign):
+
+  ```text
+  cosign verify-blob fixsession-v1.0.0-x86_64-pc-windows-msvc.zip \
+    --bundle fixsession-v1.0.0-x86_64-pc-windows-msvc.zip.sigstore.json \
+    --certificate-identity-regexp '^https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/' \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com
+  ```
+
+  Expected output: `Verified OK`. Bundles verify offline; only `cosign` itself is needed.
 
 ## What it is — and is not
 
@@ -174,7 +186,7 @@ $517.86 per month, per organization: all updates included, internal use on any n
 
 Everything on this page is generated from the real binary, not mocked:
 
-- [Releases](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases) — signed binaries for all three platforms and `checksums.txt` with the SHA-256 of every artifact. The archives bundle `demo/` with the demo license as of the release date; the [always-current demo kit](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/demo/demo-sessions.zip) is refreshed automatically.
+- [Releases](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases) — binaries for all three platforms, every asset with a SHA-256 in `checksums.txt` and a Sigstore signature bundle (verify integrity with the checksums, authenticity with `cosign verify-blob` — see [Coverage & verification](#coverage--verification)). The archives bundle `demo/` with the demo license as of the release date; the [always-current demo kit](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/demo/demo-sessions.zip) is refreshed automatically.
 - [TEST-REPORT-v1.0.0.md](TEST-REPORT-v1.0.0.md) — verbatim `cargo test --workspace`, clippy and fmt output for the exact source tree that produced the v1.0.0 binaries (167 tests, 0 failed).
 - `reports/` — outputs of `fixsession diff` on those same demo sessions; regenerate them with the release binary and get byte-identical files.
 - `demos/*.tape` — [VHS](https://github.com/charmbracelet/vhs) scripts that record every GIF on this page from the actual CLI: `vhs demos/hero.tape`.
