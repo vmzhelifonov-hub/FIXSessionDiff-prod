@@ -7,7 +7,7 @@
 One command. One report. An exit code your pipeline can act on — and logs that never leave your machine.
 
 <a href="https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/">
-  <img src="assets/img/hero-demo.gif" alt="FIXSessionDiff: one command compares two Nasdaq INET FIX 4.2 session logs and prints FAIL completeness=complete breaking=2, then exit code 1" width="100%">
+  <img src="assets/img/hero-demo.gif" alt="FIXSessionDiff: three one-line runs of the same command produce deterministic verdicts and exit codes — PASS/0, FAIL/1, INCONCLUSIVE/2" width="100%">
 </a>
 
 [![Release](https://img.shields.io/badge/release-v1.0.0-79a8ff?style=flat-square)](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases)
