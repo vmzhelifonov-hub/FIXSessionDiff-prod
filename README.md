@@ -36,10 +36,12 @@ $ echo exit code: 1
 
 ## Quickstart
 
-Download two files from the [latest release](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest):
+Download two files:
 
-- `fixsession-v1.0.0-<your-platform>.zip|tar.gz` — the binary (Windows x64, Linux x64, or macOS Apple silicon)
-- `demo-sessions.zip` — the demo license (35 days from the release date) plus three pairs of demo session logs (`pass/`, `fail/`, `inc/`)
+- the binary for your platform (Windows x64, Linux x64, or macOS Apple silicon) from the [latest release](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest)
+- the [demo kit](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/demo/demo-sessions.zip) — demo license plus three pairs of demo session logs (`pass/`, `fail/`, `inc/`)
+
+The demo kit is **refreshed automatically**, so the license inside is always valid — no matter how old the release is.
 
 Unpack both into one directory and run:
 
@@ -146,14 +148,14 @@ Nasdaq INET FIX 4.2 session logs, deeply. Additional venues are roadmap items, n
 
 <details>
 <summary><b>How does the subscription work?</b></summary>
-$517.86 per month, per organization: all updates included, internal use on any number of your machines, support via GitHub. A free 35-day demo license ships with every release.
+$517.86 per month, per organization: all updates included, internal use on any number of your machines, support via GitHub. Try free anytime — the <a href="https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/demo/demo-sessions.zip">demo kit</a> is refreshed automatically, so the downloadable demo license is always valid.
 </details>
 
 ## Reproducibility
 
 Everything on this page is generated from the real binary, not mocked:
 
-- [Releases](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases) — signed binaries for all three platforms, the demo license and the demo session pairs (`demo-sessions.zip`), and `checksums.txt` with the SHA-256 of every artifact.
+- [Releases](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases) — signed binaries for all three platforms and `checksums.txt` with the SHA-256 of every artifact. The archives bundle `demo/` with the demo license as of the release date; the [always-current demo kit](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/demo/demo-sessions.zip) is refreshed automatically.
 - [TEST-REPORT-v1.0.0.md](TEST-REPORT-v1.0.0.md) — verbatim `cargo test --workspace`, clippy and fmt output for the exact source tree that produced the v1.0.0 binaries (167 tests, 0 failed).
 - `reports/` — outputs of `fixsession diff` on those same demo sessions; regenerate them with the release binary and get byte-identical files.
 - `demos/*.tape` — [VHS](https://github.com/charmbracelet/vhs) scripts that record every GIF on this page from the actual CLI: `vhs demos/hero.tape`.
@@ -168,7 +170,7 @@ All updates included · unlimited internal machines · offline by design
 
 <a href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd"><img src="https://img.shields.io/badge/Buy%20a%20license-via%20Lava.top-6fd08c?style=for-the-badge" alt="Buy a license via Lava.top"></a>
 
-Or start free: a 35-day demo license ships with every release.
+Or start free: the [demo kit](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/demo/demo-sessions.zip) is refreshed automatically — the license inside never lapses.
 
 </div>
 
