@@ -24,7 +24,7 @@
       <a href="#evidence">Evidence</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
-      <a class="btn btn-sm btn-ghost" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest">Try free</a>
+      <a class="btn btn-sm btn-ghost" href="#try">Try free</a>
       <a class="btn btn-sm btn-primary" href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd" rel="nofollow">Buy &mdash; $517.86/mo</a>
     </div>
   </div>
@@ -37,7 +37,7 @@
     <p class="lede">Deterministic session comparison. Machine&#8209;actionable CI verdicts. Fully offline execution.</p>
     <p class="lede-sub">FIXSessionDiff reads two Nasdaq INET FIX&nbsp;4.2 session logs, reconstructs the session event stream, and returns a deterministic verdict &mdash; <strong>PASS</strong>, <strong>FAIL</strong>, or <strong>INCONCLUSIVE</strong> &mdash; with the exact messages, fields, and values that differ.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="demo/demo-sessions.zip">Try free &mdash; demo included</a>
+      <a class="btn btn-primary" href="#try">Try free</a>
       <a class="btn btn-ghost" href="reports/report-fail.html">See a real report</a>
       <a class="btn btn-primary" href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd" rel="nofollow">Buy &mdash; $517.86/mo</a>
     </div>
@@ -51,6 +51,43 @@
 </header>
 
 <main>
+
+<section class="section alt" id="try">
+  <div class="wrap">
+    <h2>Try it on your machine in five minutes.</h2>
+    <p class="section-sub">Two downloads, three commands. A single static binary &mdash; no account, no server, nothing to install. Your logs never leave the machine.</p>
+    <div class="grid-2">
+      <div class="card">
+        <h3>1 &middot; Get the binary</h3>
+        <p>Unpack one archive for your platform &mdash; that is the whole install.</p>
+        <!-- Asset links are version-pinned: repoint them at the new tag on every release. -->
+        <div class="dl-row">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/download/v1.0.0/fixsession-v1.0.0-x86_64-pc-windows-msvc.zip">Windows x64</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/download/v1.0.0/fixsession-v1.0.0-x86_64-unknown-linux-gnu.tar.gz">Linux x64</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/download/v1.0.0/fixsession-v1.0.0-aarch64-apple-darwin.tar.gz">macOS Apple silicon</a>
+        </div>
+        <p class="fineprint">Checksums and other versions: <a href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest">all releases</a>.</p>
+      </div>
+      <div class="card">
+        <h3>2 &middot; Get the demo kit</h3>
+        <p>Demo license plus three pairs of demo session logs (<code>pass</code>, <code>fail</code>, <code>inc</code>). Refreshed automatically &mdash; the license inside is always valid.</p>
+        <div class="dl-row">
+          <a class="btn btn-primary" href="demo/demo-sessions.zip">Download demo-sessions.zip</a>
+        </div>
+        <p class="fineprint">Each license is valid for 35 days from its weekly refresh; the next one is always here.</p>
+      </div>
+    </div>
+    <div class="term" role="img" aria-label="Terminal transcript: three diff runs producing PASS with exit 0, FAIL with exit 1, and INCONCLUSIVE with exit 2">
+      <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="term-title">the whole demo</span></div>
+      <pre class="term-body"><span class="ln"><span class="p">$</span> fixsession diff pass/baseline.raw pass/candidate.raw --license demo-license.json --report pass.html</span>
+<span class="ln out verdict v-pass">PASS completeness=complete breaking=0 unresolved=0 allowed=0</span>
+<span class="ln"><span class="p">$</span> fixsession diff fail/baseline.raw fail/candidate.raw --license demo-license.json --report fail.html</span>
+<span class="ln out verdict v-fail">FAIL completeness=complete breaking=2 unresolved=0 allowed=0</span>
+<span class="ln"><span class="p">$</span> fixsession diff inc/baseline.raw inc/candidate.raw --license demo-license.json --report inc.html</span>
+<span class="ln out verdict v-incon">INCONCLUSIVE completeness=complete breaking=0 unresolved=1 allowed=0</span></pre>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="problem">
   <div class="wrap">

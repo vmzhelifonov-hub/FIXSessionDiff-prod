@@ -257,6 +257,7 @@ a { color: var(--accent-ink); }
 .v-fail { color: #ff8f8a; }
 
 .v-pass { color: #6fd08c; }
+.v-incon { color: #e5c07b; }
 
 /* line reveal animation */
 
@@ -319,6 +320,8 @@ a { color: var(--accent-ink); }
 .v-incon .vname { color: var(--amber); }
 
 .fineprint { color: var(--faint); font-size: .85rem; max-width: 46em; }
+.dl-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 10px; }
+.dl-row .btn { white-space: nowrap; }
 
 /* ---------- gif demos ---------- */
 
