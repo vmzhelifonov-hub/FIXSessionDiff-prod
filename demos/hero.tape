@@ -1,3 +1,7 @@
+# Record from a prepared demo directory that contains pass/, fail/, inc/ fixture
+# subdirs and demo-license.json (see README -> Reproducibility).
+# vhs demos/hero.tape
+
 Set Shell cmd
 Set FontSize 18
 Set Width 1280
@@ -12,7 +16,10 @@ Type "prompt $$ "
 Enter
 Type "cls"
 Enter
-Sleep 400ms
+# clean slate so a re-record never hits OUTPUT_EXISTS (exit 74)
+Type "del /q pass.html fail.html inc.html 2>NUL"
+Enter
+Sleep 300ms
 
 Type "fixsession diff pass\baseline.raw pass\candidate.raw --license demo-license.json --report pass.html"
 Enter
