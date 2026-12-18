@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fixsessiondiff:config:v1",
+  "title": "FIXSessionDiff config v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "profile": {
+      "type": "string",
+      "pattern": "^xnas-inet-fix42-[0-9.]+$",
+      "maxLength": 80
+    },
+    "mode": {
+      "enum": [
+        "strict",
+        "behavioral"
+      ]
+    },
+    "matching": {
+      "enum": [
+        "auto_unique",
+        "explicit_only"
+      ]
+    },
+    "coalesce_fills": {
+      "type": "boolean"
+    },
+    "baseline": {
+      "$ref": "#/$defs/run"
+    },
+    "candidate": {
+      "$ref": "#/$defs/run"
+    },
+    "session_pairs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/session_pair"
+      },
+      "maxItems": 10000
+    },
+    "order_pairs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/order_pair"
+      },
+      "maxItems": 10000
+    },
+    "control_pairs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/order_pair"
+      },
+      "maxItems": 10000
+    }
+  },
+  "required": [
+    "schema_version"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "run": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "enum": [
+            "auto",
+            "raw",
+            "line-soh",
+            "line-pipe"
+          ]
+        },
+        "capture": {
+          "enum": [
+            "auto",
+            "complete",
+            "partial"
+          ]
+        },
+        "market_window": {
+          "enum": [
+            "ordinary",
+            "global_testing",
+            "other"
+          ]
+        },
+        "trading_day": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",
+              "maxLength": 10
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "session_pair": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "type": "object",
+          "properties": {
+            "participant": {
+              "type": "string",
+              "pattern": "^[!-~]{4,6}$",
+              "maxLength": 6
+            }
+          },
+          "required": [
+            "participant"
+          ],
+          "additionalProperties": false
+        },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "participant": {
+              "type": "string",
+              "pattern": "^[!-~]{4,6}$",
+              "maxLength": 6
+            }
+          },
+          "required": [
+            "participant"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "baseline",
+        "candidate"
+      ],
+      "additionalProperties": false
+    },
+    "order_pair": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "type": "object",
+          "properties": {
+            "participant": {
+              "type": "string",
+              "pattern": "^[!-~]{4,6}$",
+              "maxLength": 6
+            },
+            "cl_ord_id": {
+              "type": "string",
+              "pattern": "^[!-~]{1,64}$",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "participant",
+            "cl_ord_id"
+          ],
+          "additionalProperties": false
+        },
+        "candidate": {
+          "type": "object",
+          "properties": {
+            "participant": {
+              "type": "string",
+              "pattern": "^[!-~]{4,6}$",
+              "maxLength": 6
+            },
+            "cl_ord_id": {
+              "type": "string",
+              "pattern": "^[!-~]{1,64}$",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "participant",
+            "cl_ord_id"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "baseline",
+        "candidate"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

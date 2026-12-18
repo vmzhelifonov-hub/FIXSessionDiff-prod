@@ -22,6 +22,8 @@
     <div class="nav-links">
       <a href="#how">How it works</a>
       <a href="#evidence">Evidence</a>
+      <a href="#perf">Performance</a>
+      <a href="#trust">Coverage</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-sm btn-ghost" href="#try">Try free</a>
@@ -209,6 +211,56 @@
         <figcaption>Evidence extraction with jq: verdict, finding IDs, the prices that differ.</figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section class="section" id="trust">
+  <div class="wrap">
+    <h2>Built for the people who audit vendors.</h2>
+    <p class="section-sub">Everything a security review or procurement checklist asks for is public: a versioned JSON contract, a checksummed download path, and a written coverage boundary.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Verify your download</h3>
+        <p>Every release publishes <code>checksums.txt</code> (SHA-256). Verify before you run:</p>
+        <pre class="mini-code">sha256sum -c checksums.txt        # Linux/macOS
+Get-FileHash fixsession-*.zip -Algorithm SHA256   # Windows PowerShell</pre>
+        <p class="fineprint">The demo kit on this page carries its own hash: <code>demo/demo-sessions.zip.sha256</code>, refreshed together with the kit.</p>
+      </div>
+      <div class="card">
+        <h3>Versioned JSON contract</h3>
+        <p>The report format is a published JSON Schema (<code>report-v1</code>), the pipeline configuration is another (<code>config-v1</code>). Your pipelines validate before they parse:</p>
+        <div class="dl-row">
+          <a class="btn btn-ghost btn-sm" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/blob/main/schema/report-v1.schema.json">report-v1.schema.json</a>
+          <a class="btn btn-ghost btn-sm" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/blob/main/schema/config-v1.schema.json">config-v1.schema.json</a>
+        </div>
+        <p class="fineprint">1.x releases keep the schema backwards-compatible; breaking changes change the major version and the file name.</p>
+      </div>
+      <div class="card">
+        <h3>Coverage, written down</h3>
+        <p>What the profile compares, which differences are administrative noise, where it fails closed, and the known unknowns that surface as findings instead of guesses:</p>
+        <div class="dl-row">
+          <a class="btn btn-primary btn-sm" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/blob/main/COVERAGE.md">COVERAGE.md</a>
+        </div>
+        <p class="fineprint">Includes the honest list of venue behaviours that stay opaque by design &mdash; each one surfaces as a named finding, never as a guess.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="perf">
+  <div class="wrap">
+    <h2>Measured, not promised.</h2>
+    <p class="section-sub">Shipped v1.0.0 binary (Windows x64) on an AMD Ryzen 5 5500U laptop, 16&nbsp;GB RAM, Windows 11. Identical order-session pairs, one order per symbol, peak memory sampled at 20&nbsp;Hz.</p>
+    <div class="bench-wrap">
+      <table class="bench">
+        <tr><th>Capture pair</th><th>Orders</th><th>Wall time</th><th>Peak memory</th></tr>
+        <tr><td>0.7 MB</td><td>1,000</td><td>0.4 s</td><td class="dim">&mdash;</td></tr>
+        <tr><td>22 MB</td><td>32,000</td><td>14 s</td><td>1.1 GB</td></tr>
+        <tr><td>113 MB</td><td>159,000</td><td>233 s</td><td>5.3 GB</td></tr>
+        <tr><td>226 MB</td><td>318,000</td><td>1,053 s</td><td>8.6 GB</td></tr>
+      </table>
+    </div>
+    <p class="fineprint">What the curve says: v1.0 is tuned for session-sized captures &mdash; a hundred-thousand-order day compares in about four minutes on a laptop. Memory grows linearly (&asymp;30&nbsp;KB per order); time grows superlinearly between the measured points. Extrapolating the measured scaling, 1&nbsp;GB pairs are hours of wall time and tens of GB of memory, and 10&nbsp;GB pairs are outside the current envelope &mdash; multi-gigabyte archives are a known limitation and a performance roadmap item. We would rather publish the curve than a marketing number.</p>
   </div>
 </section>
 

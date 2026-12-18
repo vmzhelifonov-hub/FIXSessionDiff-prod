@@ -1,0 +1,1458 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:fixsessiondiff:report:v1",
+  "title": "FIXSessionDiff report v1",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "tool_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?$",
+      "maxLength": 72
+    },
+    "profile": {
+      "$ref": "#/$defs/profile"
+    },
+    "config_sha256": {
+      "$ref": "#/$defs/sha256"
+    },
+    "mode": {
+      "enum": [
+        "strict",
+        "behavioral"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "INCONCLUSIVE"
+      ]
+    },
+    "completeness": {
+      "enum": [
+        "complete",
+        "partial"
+      ]
+    },
+    "inputs": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/input"
+            },
+            {
+              "properties": {
+                "run": {
+                  "const": "baseline"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "allOf": [
+            {
+              "$ref": "#/$defs/input"
+            },
+            {
+              "properties": {
+                "run": {
+                  "const": "candidate"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "items": false,
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "sessions": {
+      "type": "object",
+      "properties": {
+        "matched": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "baseline_total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "candidate_total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "summaries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/session"
+          },
+          "maxItems": 2000
+        }
+      },
+      "required": [
+        "matched",
+        "baseline_total",
+        "candidate_total",
+        "summaries"
+      ],
+      "additionalProperties": false
+    },
+    "matching": {
+      "type": "object",
+      "properties": {
+        "orders": {
+          "$ref": "#/$defs/matching"
+        },
+        "controls": {
+          "$ref": "#/$defs/matching"
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/group"
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "orders",
+        "controls",
+        "groups"
+      ],
+      "additionalProperties": false
+    },
+    "counts": {
+      "$ref": "#/$defs/counts"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      },
+      "maxItems": 10000
+    },
+    "timelines": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/timeline"
+      },
+      "maxItems": 2000
+    },
+    "omitted": {
+      "$ref": "#/$defs/omitted"
+    },
+    "truncated": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "schema_version",
+    "tool_version",
+    "profile",
+    "config_sha256",
+    "mode",
+    "verdict",
+    "completeness",
+    "inputs",
+    "sessions",
+    "matching",
+    "counts",
+    "findings",
+    "timelines",
+    "omitted",
+    "truncated"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "run": {
+      "enum": [
+        "baseline",
+        "candidate"
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$",
+      "maxLength": 64
+    },
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+      "maxLength": 48
+    },
+    "qty": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)$",
+      "maxLength": 38
+    },
+    "ordinal": {
+      "type": "string",
+      "pattern": "^[sopg][1-9][0-9]*$",
+      "maxLength": 16
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "venue": {
+          "const": "nasdaq-inet"
+        },
+        "mic": {
+          "const": "XNAS"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^xnas-inet-fix42-[0-9.]+$",
+          "maxLength": 80
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "begin_string": {
+          "const": "FIX.4.2"
+        },
+        "source_pdf_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "venue",
+        "mic",
+        "id",
+        "sha256",
+        "begin_string",
+        "source_pdf_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "input": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/run"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1073741824
+        },
+        "format": {
+          "enum": [
+            "raw",
+            "line-soh",
+            "line-pipe"
+          ]
+        },
+        "trading_day": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",
+              "maxLength": 10
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "completeness": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        },
+        "physical_records": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "frames_valid": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "frames_malformed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "deliveries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "business_events": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "session_replays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "application_replays": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        }
+      },
+      "required": [
+        "run",
+        "sha256",
+        "bytes",
+        "format",
+        "trading_day",
+        "completeness",
+        "physical_records",
+        "frames_valid",
+        "frames_malformed",
+        "deliveries",
+        "business_events",
+        "session_replays",
+        "application_replays"
+      ],
+      "additionalProperties": false
+    },
+    "session": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/run"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^s[1-9][0-9]*$",
+          "maxLength": 16
+        },
+        "completeness": {
+          "enum": [
+            "complete",
+            "partial"
+          ]
+        },
+        "episodes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "c_epochs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "v_epochs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "gap_intervals": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "unseen_slots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "resend_requests": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "gap_fills": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "session_rejects": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "recovered_slots": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "test_requests_answered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "test_requests_unanswered": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        }
+      },
+      "required": [
+        "run",
+        "id",
+        "completeness",
+        "episodes",
+        "c_epochs",
+        "v_epochs",
+        "gap_intervals",
+        "unseen_slots",
+        "resend_requests",
+        "gap_fills",
+        "session_rejects",
+        "recovered_slots",
+        "test_requests_answered",
+        "test_requests_unanswered"
+      ],
+      "additionalProperties": false
+    },
+    "matching": {
+      "type": "object",
+      "properties": {
+        "matched": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "only_baseline": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "only_candidate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "ambiguous_baseline": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "ambiguous_candidate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "unresolved_baseline": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "unresolved_candidate": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "ambiguous_groups": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "pair_samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/pair"
+          },
+          "maxItems": 1000
+        }
+      },
+      "required": [
+        "matched",
+        "only_baseline",
+        "only_candidate",
+        "ambiguous_baseline",
+        "ambiguous_candidate",
+        "unresolved_baseline",
+        "unresolved_candidate",
+        "ambiguous_groups",
+        "pair_samples"
+      ],
+      "additionalProperties": false
+    },
+    "pair": {
+      "type": "object",
+      "properties": {
+        "baseline": {
+          "$ref": "#/$defs/ordinal"
+        },
+        "candidate": {
+          "$ref": "#/$defs/ordinal"
+        },
+        "proof": {
+          "enum": [
+            "explicit",
+            "singleton_anchor"
+          ]
+        }
+      },
+      "required": [
+        "baseline",
+        "candidate",
+        "proof"
+      ],
+      "additionalProperties": false
+    },
+    "group": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^g[1-9][0-9]*$",
+          "maxLength": 16
+        },
+        "entity": {
+          "enum": [
+            "order",
+            "control"
+          ]
+        },
+        "reason": {
+          "enum": [
+            "ambiguous",
+            "inventory_open",
+            "explicit_missing"
+          ]
+        },
+        "baseline_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "candidate_count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "baseline_sample": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ordinal"
+          },
+          "maxItems": 8
+        },
+        "candidate_sample": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ordinal"
+          },
+          "maxItems": 8
+        }
+      },
+      "required": [
+        "id",
+        "entity",
+        "reason",
+        "baseline_count",
+        "candidate_count",
+        "baseline_sample",
+        "candidate_sample"
+      ],
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "properties": {
+        "breaking": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "unresolved": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "allowed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "diagnostic": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "by_code": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "F-ALLOWED-FILLS",
+              "F-ALLOWED-SESSION",
+              "F-ALLOWED-STATUS",
+              "F-ALLOWED-TECH",
+              "F-BREAK-REF",
+              "F-CONTROL-OPAQUE",
+              "F-DIFF-ATTRIBUTE",
+              "F-DIFF-CANCEL",
+              "F-DIFF-CONTROL",
+              "F-DIFF-COUNT",
+              "F-DIFF-EXECUTION",
+              "F-DIFF-INSTRUCTION",
+              "F-DIFF-LIFECYCLE",
+              "F-DIFF-REASON",
+              "F-DIFF-REPLACE",
+              "F-DIFF-SESSION",
+              "F-DIFF-STATE",
+              "F-DUP-REQUEST",
+              "F-EXEC-ID",
+              "F-FIELD",
+              "F-FRAME",
+              "F-GROUP",
+              "F-HISTORY",
+              "F-MAP-UNRESOLVED",
+              "F-MATCH-AMBIGUOUS",
+              "F-MATCH-UNPROVEN",
+              "F-NO-COVERAGE",
+              "F-OPEN-REQUEST",
+              "F-ORDER-ID",
+              "F-OUTCOME-LINK",
+              "F-PROOF",
+              "F-REASON-OPAQUE",
+              "F-REQ-CONSTRAINT",
+              "F-SCOPE",
+              "F-SESSION-GAP",
+              "F-SESSION-HANDSHAKE",
+              "F-SESSION-REJECT",
+              "F-SESSION-REPLAY",
+              "F-SESSION-RESET",
+              "F-SESSION-TEST",
+              "F-SNAPSHOT",
+              "F-TRANSITION",
+              "F-UNMATCHED-CONTROL",
+              "F-UNMATCHED-ORDER",
+              "F-UNSUPPORTED"
+            ]
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9007199254740991
+          }
+        }
+      },
+      "required": [
+        "breaking",
+        "unresolved",
+        "allowed",
+        "diagnostic",
+        "by_code"
+      ],
+      "additionalProperties": false
+    },
+    "omitted": {
+      "type": "object",
+      "properties": {
+        "findings": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sessions": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "groups": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "order_pairs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "control_pairs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "timelines": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "timeline_events": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "evidence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "findings",
+        "sessions",
+        "groups",
+        "order_pairs",
+        "control_pairs",
+        "timelines",
+        "timeline_events",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "absent",
+            "unknown",
+            "redacted",
+            "value"
+          ]
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "maxLength": 512
+            },
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 128
+              },
+              "maxItems": 12
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "value"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "value"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/run"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1073741824
+        },
+        "len": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1073741824
+        },
+        "line": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "direction": {
+          "anyOf": [
+            {
+              "enum": [
+                "c_to_v",
+                "v_to_c"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "msg_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4",
+                "5",
+                "8",
+                "9",
+                "A",
+                "D",
+                "F",
+                "G",
+                "PQ",
+                "PR",
+                "H",
+                "j"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "seq": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2147483647
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "epoch": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000001
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tag": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 999999
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "range": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65536
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "run",
+        "offset",
+        "len",
+        "line",
+        "direction",
+        "msg_type",
+        "seq",
+        "epoch",
+        "tag",
+        "range"
+      ],
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^f[0-9]{6,}$",
+          "maxLength": 20
+        },
+        "code": {
+          "enum": [
+            "F-ALLOWED-FILLS",
+            "F-ALLOWED-SESSION",
+            "F-ALLOWED-STATUS",
+            "F-ALLOWED-TECH",
+            "F-BREAK-REF",
+            "F-CONTROL-OPAQUE",
+            "F-DIFF-ATTRIBUTE",
+            "F-DIFF-CANCEL",
+            "F-DIFF-CONTROL",
+            "F-DIFF-COUNT",
+            "F-DIFF-EXECUTION",
+            "F-DIFF-INSTRUCTION",
+            "F-DIFF-LIFECYCLE",
+            "F-DIFF-REASON",
+            "F-DIFF-REPLACE",
+            "F-DIFF-SESSION",
+            "F-DIFF-STATE",
+            "F-DUP-REQUEST",
+            "F-EXEC-ID",
+            "F-FIELD",
+            "F-FRAME",
+            "F-GROUP",
+            "F-HISTORY",
+            "F-MAP-UNRESOLVED",
+            "F-MATCH-AMBIGUOUS",
+            "F-MATCH-UNPROVEN",
+            "F-NO-COVERAGE",
+            "F-OPEN-REQUEST",
+            "F-ORDER-ID",
+            "F-OUTCOME-LINK",
+            "F-PROOF",
+            "F-REASON-OPAQUE",
+            "F-REQ-CONSTRAINT",
+            "F-SCOPE",
+            "F-SESSION-GAP",
+            "F-SESSION-HANDSHAKE",
+            "F-SESSION-REJECT",
+            "F-SESSION-REPLAY",
+            "F-SESSION-RESET",
+            "F-SESSION-TEST",
+            "F-SNAPSHOT",
+            "F-TRANSITION",
+            "F-UNMATCHED-CONTROL",
+            "F-UNMATCHED-ORDER",
+            "F-UNSUPPORTED"
+          ]
+        },
+        "rule": {
+          "type": "string",
+          "pattern": "^(?:NASDAQ-[A-Z]+-[0-9]{2}|R[0-9]{2})$",
+          "maxLength": 32
+        },
+        "category": {
+          "enum": [
+            "profile",
+            "input",
+            "session",
+            "capture",
+            "order",
+            "identity",
+            "execution",
+            "control",
+            "matching",
+            "comparison"
+          ]
+        },
+        "severity": {
+          "enum": [
+            "critical",
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "breaking",
+            "unresolved",
+            "allowed",
+            "diagnostic"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "proven",
+            "observed",
+            "unknown"
+          ]
+        },
+        "subject_kind": {
+          "enum": [
+            "run",
+            "session",
+            "order",
+            "control",
+            "group"
+          ]
+        },
+        "subject": {
+          "type": "string",
+          "pattern": "^(?:run|g[1-9][0-9]*|(?:baseline|candidate):[sop][1-9][0-9]*(?:\\|candidate:[sop][1-9][0-9]*)?)$",
+          "maxLength": 80
+        },
+        "scope": {
+          "enum": [
+            "baseline",
+            "candidate",
+            "pair"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_.\\[\\]-]+$",
+          "maxLength": 160
+        },
+        "closure": {
+          "enum": [
+            "none",
+            "both_closed",
+            "both_direct",
+            "scope_attested",
+            "inferred_unique"
+          ]
+        },
+        "expected": {
+          "$ref": "#/$defs/cell"
+        },
+        "actual": {
+          "$ref": "#/$defs/cell"
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[NF][0-9]{2}$",
+            "maxLength": 3
+          },
+          "maxItems": 10
+        },
+        "hint": {
+          "type": "string",
+          "pattern": "^[a-z_]+$",
+          "maxLength": 64
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/location"
+          },
+          "maxItems": 16
+        },
+        "evidence_omitted": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "code",
+        "rule",
+        "category",
+        "severity",
+        "disposition",
+        "confidence",
+        "subject_kind",
+        "subject",
+        "scope",
+        "path",
+        "closure",
+        "expected",
+        "actual",
+        "sources",
+        "hint",
+        "evidence",
+        "evidence_omitted"
+      ],
+      "additionalProperties": false
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "$ref": "#/$defs/run"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^o[1-9][0-9]*$",
+          "maxLength": 16
+        },
+        "session": {
+          "type": "string",
+          "pattern": "^s[1-9][0-9]*$",
+          "maxLength": 16
+        },
+        "symbol": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "side": {
+          "enum": [
+            "1",
+            "2",
+            "5",
+            "6"
+          ]
+        },
+        "state": {
+          "enum": [
+            "submitted",
+            "pending_new",
+            "live",
+            "partial",
+            "filled",
+            "canceled",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "reported_status": {
+          "anyOf": [
+            {
+              "enum": [
+                "0",
+                "1",
+                "2",
+                "4",
+                "5",
+                "6",
+                "8",
+                "A"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "qty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/qty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "gross_qty": {
+          "$ref": "#/$defs/qty"
+        },
+        "net_qty": {
+          "$ref": "#/$defs/qty"
+        },
+        "net_notional": {
+          "$ref": "#/$defs/decimal"
+        },
+        "leaves": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/qty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "avg": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "events_total": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "events_omitted": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/event"
+          },
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "run",
+        "id",
+        "session",
+        "symbol",
+        "side",
+        "state",
+        "reported_status",
+        "qty",
+        "gross_qty",
+        "net_qty",
+        "net_notional",
+        "leaves",
+        "avg",
+        "events_total",
+        "events_omitted",
+        "events"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2000000
+        },
+        "kind": {
+          "enum": [
+            "new",
+            "cancel",
+            "replace",
+            "duplicate_new",
+            "pending_new",
+            "new_accepted",
+            "pending_cancel",
+            "replace_accepted",
+            "canceled",
+            "new_rejected",
+            "fill",
+            "break",
+            "restated",
+            "status",
+            "cancel_rejected",
+            "replace_rejected"
+          ]
+        },
+        "revision": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "request": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "before": {
+          "enum": [
+            "submitted",
+            "pending_new",
+            "live",
+            "partial",
+            "filled",
+            "canceled",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "after": {
+          "enum": [
+            "submitted",
+            "pending_new",
+            "live",
+            "partial",
+            "filled",
+            "canceled",
+            "rejected",
+            "unknown"
+          ]
+        },
+        "cum": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/qty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "leaves": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/qty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_qty": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/qty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "last_px": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/decimal"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reference_fill": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2000000
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/location"
+        }
+      },
+      "required": [
+        "index",
+        "kind",
+        "revision",
+        "request",
+        "before",
+        "after",
+        "cum",
+        "leaves",
+        "last_qty",
+        "last_px",
+        "reference_fill",
+        "location"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "PASS"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "completeness": {
+            "const": "complete"
+          },
+          "counts": {
+            "properties": {
+              "breaking": {
+                "const": 0
+              },
+              "unresolved": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "FAIL"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "counts": {
+            "properties": {
+              "breaking": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verdict": {
+            "const": "INCONCLUSIVE"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "completeness": {
+            "const": "partial"
+          },
+          "counts": {
+            "properties": {
+              "breaking": {
+                "const": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

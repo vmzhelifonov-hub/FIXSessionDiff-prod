@@ -101,6 +101,25 @@ breaking
 - [`report-fail.html` — exit 1, two breaking findings](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/reports/report-fail.html)
 - [`report-inconclusive.html` — exit 2, fails closed](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/reports/report-inconclusive.html)
 
+## Performance — measured, not promised
+
+Shipped v1.0.0 binary (Windows x64) on an AMD Ryzen 5 5500U laptop, 16 GB RAM. Identical order-session pairs, one order per symbol, peak memory sampled at 20 Hz:
+
+| Capture pair | Orders | Wall time | Peak memory |
+|---|---|---|---|
+| 0.7 MB | 1,000 | 0.4 s | — |
+| 22 MB | 32,000 | 14 s | 1.1 GB |
+| 113 MB | 159,000 | 233 s | 5.3 GB |
+| 226 MB | 318,000 | 1,053 s | 8.6 GB |
+
+v1.0 is tuned for session-sized captures. Memory grows linearly (~30 KB per order); time grows superlinearly between the measured points — extrapolated, 1 GB pairs are hours and tens of GB of memory, and multi-gigabyte archives are a known limitation and a performance roadmap item. The curve is published rather than a marketing number.
+
+## Coverage & verification
+
+- **JSON contract**: the report format and the pipeline config are published JSON Schemas — [`schema/report-v1.schema.json`](schema/report-v1.schema.json), [`schema/config-v1.schema.json`](schema/config-v1.schema.json). 1.x releases keep them backwards-compatible.
+- **Coverage boundary**: what is compared, which differences are administrative noise, where the tool fails closed, and the venue behaviours that stay opaque by design — all written down in [COVERAGE.md](COVERAGE.md).
+- **Verify your download**: every release ships `checksums.txt` (SHA-256). `sha256sum -c checksums.txt` (Linux/macOS) or `Get-FileHash fixsession-*.zip -Algorithm SHA256` (PowerShell). The auto-refreshed demo kit carries its own `demo/demo-sessions.zip.sha256`.
+
 ## What it is — and is not
 
 |                                                    | FIXSessionDiff | plain diff / ad-hoc scripts |
