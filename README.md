@@ -97,8 +97,8 @@ $ jq -r '.findings[0].sources[]' report.json
 N01 §§3–4.7
 F01
 $ jq -c '.findings[0].evidence[] | [.run, .offset, .len]' report.json
-["baseline",499,167]
-["candidate",499,167]
+["baseline",499,160]
+["candidate",499,160]
 ```
 
 Every breaking finding cites the normative profile documents behind its rule (SHA-256-pinned in the manifest) and carries byte-exact spans of the venue messages that prove it.
