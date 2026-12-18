@@ -39,7 +39,7 @@ $ echo exit code: 1
 Download two files from the [latest release](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest):
 
 - `fixsession-v1.0.0-<your-platform>.zip|tar.gz` — the binary (Windows x64, Linux x64, or macOS Apple silicon)
-- `demo-sessions.zip` — the demo license plus three pairs of demo session logs (`pass/`, `fail/`, `inc/`)
+- `demo-sessions.zip` — the demo license (35 days from the release date) plus three pairs of demo session logs (`pass/`, `fail/`, `inc/`)
 
 Unpack both into one directory and run:
 
@@ -146,7 +146,7 @@ Nasdaq INET FIX 4.2 session logs, deeply. Additional venues are roadmap items, n
 
 <details>
 <summary><b>How does the subscription work?</b></summary>
-$517.86 per month, per organization: all updates included, internal use on any number of your machines, support via GitHub. A free demo license ships with every release.
+$517.86 per month, per organization: all updates included, internal use on any number of your machines, support via GitHub. A free 35-day demo license ships with every release.
 </details>
 
 ## Reproducibility
@@ -168,7 +168,7 @@ All updates included · unlimited internal machines · offline by design
 
 <a href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd"><img src="https://img.shields.io/badge/Buy%20a%20license-via%20Lava.top-6fd08c?style=for-the-badge" alt="Buy a license via Lava.top"></a>
 
-Or start free: a demo license is bundled with every release.
+Or start free: a 35-day demo license ships with every release.
 
 </div>
 
