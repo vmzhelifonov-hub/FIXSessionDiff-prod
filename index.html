@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIXSessionDiff &mdash; Byte-exact evidence for Nasdaq INET FIX 4.2 sessions</title>
+<meta name="description" content="FIXSessionDiff is an offline CLI that compares two Nasdaq INET FIX 4.2 session logs and produces deterministic PASS / FAIL / INCONCLUSIVE verdicts with evidence-grade HTML and JSON reports.">
+<meta property="og:title" content="FIXSessionDiff &mdash; deterministic diff for Nasdaq INET FIX 4.2 session logs">
+<meta property="og:description" content="Offline, deterministic, evidence-grade session log comparison. Same inputs always produce byte-identical reports.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="FIXSessionDiff home">
+      <svg class="mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="2.5" fill="#0c2e4e"/><rect x="9" y="9" width="13" height="13" rx="2.5" fill="#0d6ecf" opacity=".85"/></svg>
+      <span>FIXSessionDiff</span>
+    </a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-sm btn-primary" href="https://lava-top-checkout.example/replace-me" rel="nofollow">Buy &mdash; $517.86/mo</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Nasdaq INET &middot; FIX 4.2 &middot; v1.0.0</p>
+    <h1>Settle FIX session disputes with byte&#8209;exact evidence.</h1>
+    <p class="lede">FIXSessionDiff is an offline command-line tool that reads two Nasdaq INET FIX&nbsp;4.2 session logs, reconstructs the session event stream, and returns a deterministic verdict &mdash; <strong>PASS</strong>, <strong>FAIL</strong>, or <strong>INCONCLUSIVE</strong> &mdash; with the exact messages, fields, and values that differ.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://lava-top-checkout.example/replace-me" rel="nofollow">Buy subscription &mdash; $517.86/mo</a>
+      <a class="btn btn-ghost" href="reports/report-fail.html">See a real report</a>
+    </div>
+    <ul class="chips">
+      <li>100% offline</li>
+      <li>Byte-identical reports for identical inputs</li>
+      <li>171 automated tests &middot; fuzzed in CI</li>
+      <li>Stable exit codes for pipelines</li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="section" id="problem">
+  <div class="wrap">
+    <h2>After a gateway change, the question is never <em>whether</em> something broke.</h2>
+    <p class="section-sub">It is <em>what</em> changed, <em>where</em>, and <em>who is accountable</em>. Answering that from raw session logs, by eye or with ad-hoc scripts, is slow, error-prone, and hard to defend.</p>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Manual log archaeology</h3>
+        <p>Millions of tag&nbsp;=&nbsp;value pairs across two directions of traffic. Grep and spreadsheets find differences, but cannot tell you which ones <em>matter</em>.</p>
+      </div>
+      <div class="card">
+        <h3>Disputes without evidence</h3>
+        <p>&ldquo;Our side matches&rdquo; is not an argument. Counterparties and venues accept reproducible artifacts &mdash; not screenshots of a text editor.</p>
+      </div>
+      <div class="card">
+        <h3>Silent behavioral drift</h3>
+        <p>A rebuild changes sequencing, replays, or fill semantics in a corner case. You find out from a client, not from CI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="how">
+  <div class="wrap">
+    <h2>One command. A verdict you can attach to an incident.</h2>
+    <p class="section-sub">FIXSessionDiff parses both runs, matches sessions, applies the venue ruleset, and classifies every difference. The exit code alone is machine-actionable.</p>
+
+    <div class="split">
+      <div class="term" role="img" aria-label="Terminal transcript: fixsession diff run ending with exit code 1">
+        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="term-title">terminal</span></div>
+        <pre class="term-body"><span class="ln"><span class="p">$</span> fixsession --version</span>
+<span class="ln out">fixsession 1.0.0</span>
+<span class="ln"><span class="p">$</span> fixsession diff baseline.raw candidate.raw \</span>
+<span class="ln">      --license license.json \</span>
+<span class="ln">      --json report.json --report report.html</span>
+<span class="ln"><span class="p">$</span> echo $?</span>
+<span class="ln verdict v-fail">1</span></pre>
+      </div>
+
+      <ol class="steps">
+        <li><h3>Run it offline</h3><p>Two session logs in, one verdict out. No agents, no servers, no telemetry. Your logs never leave the machine.</p></li>
+        <li><h3>Read the verdict</h3><p>PASS, FAIL, or INCONCLUSIVE &mdash; on stdout as an exit code (0 / 1 / 2), and in machine-readable JSON with a versioned schema.</p></li>
+        <li><h3>Attach the evidence</h3><p>A self-contained HTML report pins the SHA-256 of both inputs, the tool version, and the exact ruleset profile used. It renders from a file, with no external resources.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <h2>Built like evidence, not like a toy.</h2>
+    <div class="grid-3">
+      <div class="card">
+        <h3>Deterministic by construction</h3>
+        <p>Identical inputs produce byte-identical reports. Golden fixtures pin every report byte-for-byte in CI on every commit.</p>
+      </div>
+      <div class="card">
+        <h3>Session-aware, not line-aware</h3>
+        <p>Understands logon, heartbeats, sequence resets, session and application replays across both directions of INET FIX&nbsp;4.2 traffic &mdash; then diffs the reconstructed event stream.</p>
+      </div>
+      <div class="card">
+        <h3>Fails closed on incomplete input</h3>
+        <p>If a run is truncated or a segment cannot be covered, the verdict is INCONCLUSIVE &mdash; never a quiet PASS. The tool refuses to guess.</p>
+      </div>
+      <div class="card">
+        <h3>Classified findings</h3>
+        <p>Every difference gets a stable ID, a rule reference, a severity, and a disposition: breaking, unexpected, allowed, or diagnostic. Example codes: F-DIFF-EXECUTION, F-DIFF-STATE, F-NO-COVERAGE.</p>
+      </div>
+      <div class="card">
+        <h3>Automation-first surface</h3>
+        <p>Stable exit codes: 0 PASS, 1 FAIL, 2 INCONCLUSIVE, 64 usage/profile, 74 I/O, 78 licensing. Versioned JSON schema. Built for CI gates and release checklists.</p>
+      </div>
+      <div class="card">
+        <h3>QA you can verify</h3>
+        <p>171 behavioral and unit tests, property-based parsing, and continuous fuzzing of the framer and session model run in public-facing CI on every release.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="evidence">
+  <div class="wrap">
+    <h2>The reports, unedited.</h2>
+    <p class="section-sub">Generated by the real v1.0.0 binary from synthetic Nasdaq INET sessions. Nothing below is mocked up.</p>
+
+    <div class="split">
+      <div>
+        <div class="verdict-cards">
+          <a class="vcard v-pass" href="reports/report-pass.html"><span class="vname">PASS</span><span class="vdesc">Identical sessions. Zero findings. Exit 0.</span></a>
+          <a class="vcard v-fail" href="reports/report-fail.html"><span class="vname">FAIL</span><span class="vdesc">Same order, different fill price and average. Two breaking findings. Exit 1.</span></a>
+          <a class="vcard v-incon" href="reports/report-inconclusive.html"><span class="vname">INCONCLUSIVE</span><span class="vdesc">A segment is not covered by either run. Fails closed. Exit 2.</span></a>
+        </div>
+        <p class="fineprint">Reports open in a new tab. Each file is self-contained: inline styles only, Content-Security-Policy <code>default-src 'none'</code>, no scripts, no external requests.</p>
+      </div>
+
+      <div class="term" role="img" aria-label="Terminal transcript: extracting findings from the JSON report with jq">
+        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="term-title">evidence &mdash; report.json</span></div>
+        <pre class="term-body"><span class="ln"><span class="p">$</span> jq -r '.verdict' report.json</span>
+<span class="ln out">FAIL</span>
+<span class="ln"><span class="p">$</span> jq -r '.findings[] | "\(.id)  \(.code)  \(.disposition)"' report.json</span>
+<span class="ln out">f000001  F-DIFF-EXECUTION  breaking</span>
+<span class="ln out">f000002  F-DIFF-STATE  breaking</span>
+<span class="ln"><span class="p">$</span> jq -r '.findings[0].path' report.json</span>
+<span class="ln out">ledger.fills[0]</span>
+<span class="ln"><span class="p">$</span> jq -r '.findings[0].expected.value, .findings[0].actual.value' report.json</span>
+<span class="ln out">qty=30,px=10</span>
+<span class="ln out">qty=30,px=12</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <div class="price-card">
+      <div class="price-head">
+        <h3>FIXSessionDiff Professional</h3>
+        <p class="price">$517.86 <span>/ month</span></p>
+      </div>
+      <ul class="price-list">
+        <li>Full CLI for macOS (Apple silicon), Linux and Windows (x86_64)</li>
+        <li>Monthly offline license file, signed (Ed25519), valid 35 days &mdash; renewing the subscription renews the license</li>
+        <li>All 1.x releases, including new ruleset profile revisions</li>
+        <li>Versioned JSON schema &mdash; your pipelines do not break on update</li>
+        <li>Support for licensing, delivery and upgrade issues</li>
+      </ul>
+      <a class="btn btn-primary btn-lg" href="https://lava-top-checkout.example/replace-me" rel="nofollow">Buy subscription</a>
+      <p class="fineprint">Checkout via lava.top. Cancel anytime &mdash; when a period ends, the license file expires and the tool stops running. Your reports and your data remain yours, forever. The tool never phones home; there is nothing to shut off remotely.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>Is my session data uploaded anywhere?</summary>
+        <p>No. FIXSessionDiff is a native binary with no network code on the diff path at all. It reads the two log files you point it at and writes the reports you ask for. Licensing is checked from a signed offline file &mdash; there is no activation server and no telemetry.</p>
+      </details>
+      <details>
+        <summary>What exactly does it compare?</summary>
+        <p>Two recorded runs of Nasdaq INET FIX&nbsp;4.2 sessions (baseline and candidate). It parses both directions of traffic, rebuilds the session event stream, matches sessions between runs, and diffs them under the venue ruleset. The current profile is <code>xnas-inet-fix42-2026.11.14.1</code>; the profile revision and its hash are pinned into every report.</p>
+      </details>
+      <details>
+        <summary>What does INCONCLUSIVE mean?</summary>
+        <p>That the inputs do not allow a verdict &mdash; for example, a segment of the session is not covered by either recording. FIXSessionDiff fails closed: an incomplete picture never produces PASS, and never silently becomes FAIL either.</p>
+      </details>
+      <details>
+        <summary>Can I use it in CI?</summary>
+        <p>That is the intended use. The exit code is a stable contract (0 / 1 / 2 for verdicts, 64 usage and profile errors, 74 I/O, 78 licensing), the JSON output has a versioned schema, and reports are byte-identical for identical inputs, so they can be diffed or archived as artifacts.</p>
+      </details>
+      <details>
+        <summary>What happens if my subscription lapses?</summary>
+        <p>The monthly license file expires and the CLI exits with code 78 until a renewed license is provided. Nothing else changes: no data is deleted, reports already produced stay valid, and an expired license never mutates or invalidates anything.</p>
+      </details>
+      <details>
+        <summary>How is the license enforced?</summary>
+        <p>The license is an Ed25519-signed file bound to your organization and the product version scope. The binary verifies the signature and expiry locally, offline. A subscription buys a freshly signed file each month.</p>
+      </details>
+      <details>
+        <summary>Which platforms are supported?</summary>
+        <p>macOS on Apple silicon, Windows x86_64, and Linux x86_64. One subscription covers all three.</p>
+      </details>
+      <details>
+        <summary>What is the refund policy?</summary>
+        <p>Purchases are processed by lava.top under its buyer terms. If the tool does not work for you, contact us within the first billing period and we will make it right or refund the period.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="terms">
+  <div class="wrap">
+    <h2>License terms, in plain words</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>You get</h3>
+        <p>The right to run the FIXSessionDiff binary for as long as your license is valid, on the platforms listed above, for your organization&rsquo;s internal use &mdash; including in CI pipelines.</p>
+      </div>
+      <div class="card">
+        <h3>You keep</h3>
+        <p>Full ownership of your session logs, reports, and any conclusions drawn from them. We receive nothing: no logs, no metrics, no crash reports.</p>
+      </div>
+      <div class="card">
+        <h3>You cannot</h3>
+        <p>Redistribute the binary or your license file, or use the tool to provide a competing log-diff service. Site content &copy; 2026 FIXSessionDiff. All rights reserved.</p>
+      </div>
+      <div class="card">
+        <h3>Honest scope</h3>
+        <p>Coverage today is Nasdaq INET FIX&nbsp;4.2. The tool is provided as-is; its QA story &mdash; golden fixtures, property tests, continuous fuzzing &mdash; is public and reproducible, and stated above without embellishment.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-in">
+    <div>
+      <span class="brand foot-brand"><svg class="mark" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2" y="2" width="13" height="13" rx="2.5" fill="#9fb3c8"/><rect x="9" y="9" width="13" height="13" rx="2.5" fill="#5f7d95" opacity=".85"/></svg> FIXSessionDiff</span>
+      <p class="foot-note">Deterministic evidence for FIX session engineering.</p>
+    </div>
+    <div class="foot-links">
+      <a href="reports/report-pass.html">PASS report</a>
+      <a href="reports/report-fail.html">FAIL report</a>
+      <a href="reports/report-inconclusive.html">INCONCLUSIVE report</a>
+      <a href="https://github.com/vmzhelifonov-hub" rel="noopener">GitHub</a>
+    </div>
+    <p class="foot-copy">&copy; 2026 FIXSessionDiff. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) { e.target.classList.add('play'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.term').forEach(function (t) { io.observe(t); });
+</script>
+</body>
+</html>

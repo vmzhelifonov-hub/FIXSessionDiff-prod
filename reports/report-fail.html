@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>FIXSessionDiff FAIL</title><style>body{font-family:monospace;margin:2rem}table{border-collapse:collapse}td,th{border:1px solid #999;padding:4px 8px;text-align:left}.b{color:#a00}.u{color:#a60}.a{color:#070}.d{color:#06a}</style></head><body>
+<h1>FAIL</h1><p>completeness=complete breaking=2 unresolved=0 allowed=0 diagnostic=0 profile=xnas-inet-fix42-2026.11.14.1 tool=1.0.0</p>
+<h2>Inputs</h2><table><tr><th>run</th><th>sha256</th><th>frames</th></tr>
+<tr><td>baseline</td><td>e9f70a0ad47871a8159407fa725b81660af52b72f427853387f79d09a84cfb10</td><td>7</td></tr>
+<tr><td>candidate</td><td>070e57688ae82e495987760f0bca6cacc1a8d8f8baaddb3b57feb25fe0c61d47</td><td>7</td></tr>
+</table>
+<h2>Findings</h2><table><tr><th>id</th><th>code</th><th>disposition</th><th>subject</th><th>path</th><th>expected</th><th>actual</th></tr>
+<tr class="b"><td>f000001</td><td>F-DIFF-EXECUTION</td><td>Breaking</td><td>baseline:o1|candidate:o1</td><td>ledger.fills[0]</td><td>String("qty=30,px=10")</td><td>String("qty=30,px=12")</td></tr>
+<tr class="b"><td>f000002</td><td>F-DIFF-STATE</td><td>Breaking</td><td>baseline:o1|candidate:o1</td><td>state.avg</td><td>String("10")</td><td>String("12")</td></tr>
+</table></body></html>
