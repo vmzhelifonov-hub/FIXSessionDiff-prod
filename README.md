@@ -157,7 +157,7 @@ Everything on this page is generated from the real binary, not mocked:
 
 All updates included · unlimited internal machines · offline by design
 
-<a href="https://lava-top-checkout.example/replace-me"><img src="https://img.shields.io/badge/Buy%20a%20license-via%20Lava.top-6fd08c?style=for-the-badge" alt="Buy a license via Lava.top"></a>
+<a href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd"><img src="https://img.shields.io/badge/Buy%20a%20license-via%20Lava.top-6fd08c?style=for-the-badge" alt="Buy a license via Lava.top"></a>
 
 Or start with the 35-day demo license bundled with every release.
 
