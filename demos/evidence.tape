@@ -36,4 +36,12 @@ Sleep 900ms
 
 Type "jq -r '.findings[0].actual.value' report.json"
 Enter
+Sleep 900ms
+
+Type "jq -r '.findings[0].sources[]' report.json"
+Enter
+Sleep 900ms
+
+Type "jq -c '.findings[0].evidence[] | [.run, .offset, .len]' report.json"
+Enter
 Sleep 1600ms

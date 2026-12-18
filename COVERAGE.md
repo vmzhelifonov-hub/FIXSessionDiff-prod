@@ -75,6 +75,27 @@ Every finding carries exactly one disposition, and the summary line counts them:
 Verdicts: `PASS` (exit 0), `FAIL` (exit 1), `INCONCLUSIVE` (exit 2) — plus
 `64` usage/profile errors, `74` no-clobber refusals, `78` licensing.
 
+## Provenance — sources and evidence
+
+Every finding is auditable on two axes, both visible in the JSON and the HTML
+report:
+
+* `sources` — the normative citations of the rule that produced the finding
+  (for example `NASDAQ-EXEC-01` cites `N01 §§3–4.7` and `F01`). Each cited
+  document is pinned by SHA-256 in the profile manifest's
+  `source_checksums`; engine rules (`R*`, `EQ*`) carry no citations by
+  design.
+* `evidence` — byte-exact spans in the original input files: `run`,
+  `offset`, `len`, `line`, `direction` (`c_to_v` / `v_to_c`), `seq`, `epoch`
+  (and `tag`/`range` where a single tag occurrence is the anchor). Breaking
+  and unresolved findings point at the venue messages that prove them;
+  `F-NO-COVERAGE` legitimately has none — it reports the absence of
+  comparable content.
+
+Timelines stay compact in 1.0 (the report carries the `timelines` block for
+schema stability; per-order event timelines are a roadmap item). The
+omitted-block counters always account for anything left out.
+
 ## Matching model
 
 * Auto-unique matching: order chains pair 1:1 within a bucket of

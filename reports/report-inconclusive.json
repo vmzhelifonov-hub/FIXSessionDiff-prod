@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "tool_version": "1.0.0",
+  "tool_version": "1.0.1",
   "profile": {
     "venue": "nasdaq-inet",
     "mic": "XNAS",

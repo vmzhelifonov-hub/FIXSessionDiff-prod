@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "tool_version": "1.0.0",
+  "tool_version": "1.0.1",
   "profile": {
     "venue": "nasdaq-inet",
     "mic": "XNAS",
@@ -108,9 +108,37 @@
         "kind": "value",
         "value": "qty=30,px=12"
       },
-      "sources": [],
+      "sources": [
+        "N01 §§3–4.7",
+        "F01"
+      ],
       "hint": "review_executions",
-      "evidence": [],
+      "evidence": [
+        {
+          "run": "baseline",
+          "offset": 499,
+          "len": 160,
+          "line": null,
+          "direction": "v_to_c",
+          "msg_type": null,
+          "seq": 3,
+          "epoch": null,
+          "tag": null,
+          "range": null
+        },
+        {
+          "run": "candidate",
+          "offset": 499,
+          "len": 160,
+          "line": null,
+          "direction": "v_to_c",
+          "msg_type": null,
+          "seq": 3,
+          "epoch": null,
+          "tag": null,
+          "range": null
+        }
+      ],
       "evidence_omitted": 0
     },
     {
@@ -134,9 +162,37 @@
         "kind": "value",
         "value": "12"
       },
-      "sources": [],
+      "sources": [
+        "N01 §§3–4.7",
+        "F01"
+      ],
       "hint": "verify_state",
-      "evidence": [],
+      "evidence": [
+        {
+          "run": "baseline",
+          "offset": 499,
+          "len": 160,
+          "line": null,
+          "direction": "v_to_c",
+          "msg_type": null,
+          "seq": 3,
+          "epoch": null,
+          "tag": null,
+          "range": null
+        },
+        {
+          "run": "candidate",
+          "offset": 499,
+          "len": 160,
+          "line": null,
+          "direction": "v_to_c",
+          "msg_type": null,
+          "seq": 3,
+          "epoch": null,
+          "tag": null,
+          "range": null
+        }
+      ],
       "evidence_omitted": 0
     }
   ],
