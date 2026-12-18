@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "tool_version": "1.0.0",
+  "profile": {
+    "venue": "nasdaq-inet",
+    "mic": "XNAS",
+    "id": "xnas-inet-fix42-2026.11.14.1",
+    "sha256": "b50b364dfd7f6b508c88084e48b4edf21e7eec4537b825fe30f6532f16b36c1c",
+    "begin_string": "FIX.4.2",
+    "source_pdf_sha256": "70b887c7a9897f3fdc697604231816f3d592e767380f1c1a845565b768af7950"
+  },
+  "config_sha256": "7f697242d70d662f6cba90058fff43f284cff2679b973461d4caa968fe5f7540",
+  "mode": "strict",
+  "verdict": "FAIL",
+  "completeness": "complete",
+  "inputs": [
+    {
+      "run": "baseline",
+      "sha256": "e9f70a0ad47871a8159407fa725b81660af52b72f427853387f79d09a84cfb10",
+      "bytes": 728,
+      "format": "raw",
+      "trading_day": null,
+      "completeness": "complete",
+      "physical_records": 7,
+      "frames_valid": 7,
+      "frames_malformed": 0,
+      "deliveries": 7,
+      "business_events": 7,
+      "session_replays": 0,
+      "application_replays": 0
+    },
+    {
+      "run": "candidate",
+      "sha256": "070e57688ae82e495987760f0bca6cacc1a8d8f8baaddb3b57feb25fe0c61d47",
+      "bytes": 728,
+      "format": "raw",
+      "trading_day": null,
+      "completeness": "complete",
+      "physical_records": 7,
+      "frames_valid": 7,
+      "frames_malformed": 0,
+      "deliveries": 7,
+      "business_events": 7,
+      "session_replays": 0,
+      "application_replays": 0
+    }
+  ],
+  "sessions": {
+    "matched": 1,
+    "baseline_total": 1,
+    "candidate_total": 1,
+    "summaries": []
+  },
+  "matching": {
+    "orders": {
+      "matched": 1,
+      "only_baseline": 0,
+      "only_candidate": 0,
+      "ambiguous_baseline": 0,
+      "ambiguous_candidate": 0,
+      "unresolved_baseline": 0,
+      "unresolved_candidate": 0,
+      "ambiguous_groups": 0,
+      "pair_samples": []
+    },
+    "controls": {
+      "matched": 0,
+      "only_baseline": 0,
+      "only_candidate": 0,
+      "ambiguous_baseline": 0,
+      "ambiguous_candidate": 0,
+      "unresolved_baseline": 0,
+      "unresolved_candidate": 0,
+      "ambiguous_groups": 0,
+      "pair_samples": []
+    },
+    "groups": []
+  },
+  "counts": {
+    "breaking": 2,
+    "unresolved": 0,
+    "allowed": 0,
+    "diagnostic": 0,
+    "by_code": {
+      "F-DIFF-EXECUTION": 1,
+      "F-DIFF-STATE": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "f000001",
+      "code": "F-DIFF-EXECUTION",
+      "rule": "NASDAQ-EXEC-01",
+      "category": "execution",
+      "severity": "critical",
+      "disposition": "breaking",
+      "confidence": "proven",
+      "subject_kind": "order",
+      "subject": "baseline:o1|candidate:o1",
+      "scope": "pair",
+      "path": "ledger.fills[0]",
+      "closure": "both_direct",
+      "expected": {
+        "kind": "value",
+        "value": "qty=30,px=10"
+      },
+      "actual": {
+        "kind": "value",
+        "value": "qty=30,px=12"
+      },
+      "sources": [],
+      "hint": "review_executions",
+      "evidence": [],
+      "evidence_omitted": 0
+    },
+    {
+      "id": "f000002",
+      "code": "F-DIFF-STATE",
+      "rule": "NASDAQ-EXEC-01",
+      "category": "order",
+      "severity": "critical",
+      "disposition": "breaking",
+      "confidence": "proven",
+      "subject_kind": "order",
+      "subject": "baseline:o1|candidate:o1",
+      "scope": "pair",
+      "path": "state.avg",
+      "closure": "both_direct",
+      "expected": {
+        "kind": "value",
+        "value": "10"
+      },
+      "actual": {
+        "kind": "value",
+        "value": "12"
+      },
+      "sources": [],
+      "hint": "verify_state",
+      "evidence": [],
+      "evidence_omitted": 0
+    }
+  ],
+  "timelines": [],
+  "omitted": {
+    "findings": 0,
+    "sessions": 0,
+    "groups": 0,
+    "order_pairs": 0,
+    "control_pairs": 0,
+    "timelines": 0,
+    "timeline_events": 0,
+    "evidence": 0
+  },
+  "truncated": false
+}

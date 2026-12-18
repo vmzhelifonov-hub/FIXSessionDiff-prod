@@ -1441,9 +1441,6 @@
       },
       "then": {
         "properties": {
-          "completeness": {
-            "const": "partial"
-          },
           "counts": {
             "properties": {
               "breaking": {

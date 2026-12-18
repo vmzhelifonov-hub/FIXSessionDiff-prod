@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "tool_version": "1.0.0",
+  "profile": {
+    "venue": "nasdaq-inet",
+    "mic": "XNAS",
+    "id": "xnas-inet-fix42-2026.11.14.1",
+    "sha256": "b50b364dfd7f6b508c88084e48b4edf21e7eec4537b825fe30f6532f16b36c1c",
+    "begin_string": "FIX.4.2",
+    "source_pdf_sha256": "70b887c7a9897f3fdc697604231816f3d592e767380f1c1a845565b768af7950"
+  },
+  "config_sha256": "7f697242d70d662f6cba90058fff43f284cff2679b973461d4caa968fe5f7540",
+  "mode": "strict",
+  "verdict": "INCONCLUSIVE",
+  "completeness": "complete",
+  "inputs": [
+    {
+      "run": "baseline",
+      "sha256": "ec3d69e053ccbace1ea37bada3c4de8af6236b7dfa0415c29c3e10690fba5515",
+      "bytes": 300,
+      "format": "raw",
+      "trading_day": null,
+      "completeness": "complete",
+      "physical_records": 4,
+      "frames_valid": 4,
+      "frames_malformed": 0,
+      "deliveries": 4,
+      "business_events": 4,
+      "session_replays": 0,
+      "application_replays": 0
+    },
+    {
+      "run": "candidate",
+      "sha256": "ec3d69e053ccbace1ea37bada3c4de8af6236b7dfa0415c29c3e10690fba5515",
+      "bytes": 300,
+      "format": "raw",
+      "trading_day": null,
+      "completeness": "complete",
+      "physical_records": 4,
+      "frames_valid": 4,
+      "frames_malformed": 0,
+      "deliveries": 4,
+      "business_events": 4,
+      "session_replays": 0,
+      "application_replays": 0
+    }
+  ],
+  "sessions": {
+    "matched": 1,
+    "baseline_total": 1,
+    "candidate_total": 1,
+    "summaries": []
+  },
+  "matching": {
+    "orders": {
+      "matched": 0,
+      "only_baseline": 0,
+      "only_candidate": 0,
+      "ambiguous_baseline": 0,
+      "ambiguous_candidate": 0,
+      "unresolved_baseline": 0,
+      "unresolved_candidate": 0,
+      "ambiguous_groups": 0,
+      "pair_samples": []
+    },
+    "controls": {
+      "matched": 0,
+      "only_baseline": 0,
+      "only_candidate": 0,
+      "ambiguous_baseline": 0,
+      "ambiguous_candidate": 0,
+      "unresolved_baseline": 0,
+      "unresolved_candidate": 0,
+      "ambiguous_groups": 0,
+      "pair_samples": []
+    },
+    "groups": []
+  },
+  "counts": {
+    "breaking": 0,
+    "unresolved": 1,
+    "allowed": 0,
+    "diagnostic": 0,
+    "by_code": {
+      "F-NO-COVERAGE": 1
+    }
+  },
+  "findings": [
+    {
+      "id": "f000001",
+      "code": "F-NO-COVERAGE",
+      "rule": "R15",
+      "category": "capture",
+      "severity": "warning",
+      "disposition": "unresolved",
+      "confidence": "unknown",
+      "subject_kind": "run",
+      "subject": "pair",
+      "scope": "run",
+      "path": "coverage",
+      "closure": "none",
+      "expected": {
+        "kind": "unknown",
+        "value": null
+      },
+      "actual": {
+        "kind": "unknown",
+        "value": null
+      },
+      "sources": [],
+      "hint": "no orders, controls or nontrivial session scenario in either run",
+      "evidence": [],
+      "evidence_omitted": 0
+    }
+  ],
+  "timelines": [],
+  "omitted": {
+    "findings": 0,
+    "sessions": 0,
+    "groups": 0,
+    "order_pairs": 0,
+    "control_pairs": 0,
+    "timelines": 0,
+    "timeline_events": 0,
+    "evidence": 0
+  },
+  "truncated": false
+}
