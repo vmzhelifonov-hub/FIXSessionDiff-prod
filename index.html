@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FIXSessionDiff &mdash; Byte-exact evidence for Nasdaq INET FIX 4.2 sessions</title>
-<meta name="description" content="FIXSessionDiff is an offline CLI that compares two Nasdaq INET FIX 4.2 session logs and produces deterministic PASS / FAIL / INCONCLUSIVE verdicts with evidence-grade HTML and JSON reports.">
-<meta property="og:title" content="FIXSessionDiff &mdash; deterministic diff for Nasdaq INET FIX 4.2 session logs">
-<meta property="og:description" content="Offline, deterministic, evidence-grade session log comparison. Same inputs always produce byte-identical reports.">
+<title>FIXSessionDiff &mdash; Catch Nasdaq FIX order-entry regressions before deployment</title>
+<meta name="description" content="FIXSessionDiff is an offline CLI that compares two Nasdaq INET FIX 4.2 session logs and produces deterministic PASS / FAIL / INCONCLUSIVE verdicts with evidence-grade HTML and JSON reports. Catch order-entry regressions before deployment; settle disputes with byte-exact evidence.">
+<meta property="og:title" content="FIXSessionDiff &mdash; catch Nasdaq FIX order-entry regressions before deployment">
+<meta property="og:description" content="Deterministic session comparison. Machine-actionable CI verdicts. Fully offline execution.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
@@ -24,6 +24,7 @@
       <a href="#evidence">Evidence</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
+      <a class="btn btn-sm btn-ghost" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest">Try free</a>
       <a class="btn btn-sm btn-primary" href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd" rel="nofollow">Buy &mdash; $517.86/mo</a>
     </div>
   </div>
@@ -32,16 +33,18 @@
 <header class="hero" id="top">
   <div class="wrap">
     <p class="eyebrow">Nasdaq INET &middot; FIX 4.2 &middot; v1.0.0</p>
-    <h1>Settle FIX session disputes with byte&#8209;exact evidence.</h1>
-    <p class="lede">FIXSessionDiff is an offline command-line tool that reads two Nasdaq INET FIX&nbsp;4.2 session logs, reconstructs the session event stream, and returns a deterministic verdict &mdash; <strong>PASS</strong>, <strong>FAIL</strong>, or <strong>INCONCLUSIVE</strong> &mdash; with the exact messages, fields, and values that differ.</p>
+    <h1>Catch Nasdaq FIX order&#8209;entry regressions before deployment.</h1>
+    <p class="lede">Deterministic session comparison. Machine&#8209;actionable CI verdicts. Fully offline execution.</p>
+    <p class="lede-sub">FIXSessionDiff reads two Nasdaq INET FIX&nbsp;4.2 session logs, reconstructs the session event stream, and returns a deterministic verdict &mdash; <strong>PASS</strong>, <strong>FAIL</strong>, or <strong>INCONCLUSIVE</strong> &mdash; with the exact messages, fields, and values that differ.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd" rel="nofollow">Buy subscription &mdash; $517.86/mo</a>
+      <a class="btn btn-primary" href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest">Try free &mdash; demo included</a>
       <a class="btn btn-ghost" href="reports/report-fail.html">See a real report</a>
+      <a class="btn btn-primary" href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd" rel="nofollow">Buy &mdash; $517.86/mo</a>
     </div>
     <ul class="chips">
       <li>100% offline</li>
       <li>Byte-identical reports for identical inputs</li>
-      <li>171 automated tests &middot; fuzzed in CI</li>
+      <li>167 automated tests &middot; fuzzed in CI</li>
       <li>Stable exit codes for pipelines</li>
     </ul>
   </div>
@@ -122,7 +125,7 @@
       </div>
       <div class="card">
         <h3>QA you can verify</h3>
-        <p>171 behavioral and unit tests, property-based parsing, and continuous fuzzing of the framer and session model run in public-facing CI on every release.</p>
+        <p>167 behavioral and unit tests, property-based parsing, and continuous fuzzing of the framer and session model run in CI on every release. The full test report for v1.0.0 is published: <a href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/blob/main/TEST-REPORT-v1.0.0.md">TEST-REPORT-v1.0.0.md</a>.</p>
       </div>
     </div>
   </div>
@@ -188,6 +191,7 @@
         <li>Support for licensing, delivery and upgrade issues</li>
       </ul>
       <a class="btn btn-primary btn-lg" href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd" rel="nofollow">Buy subscription</a>
+      <p class="fineprint"><a href="https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest">Try free first &mdash; a demo license is bundled with every release.</a></p>
       <p class="fineprint">Checkout via lava.top. Cancel anytime &mdash; when a period ends, the license file expires and the tool stops running. Your reports and your data remain yours, forever. The tool never phones home; there is nothing to shut off remotely.</p>
     </div>
   </div>

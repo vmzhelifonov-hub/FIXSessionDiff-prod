@@ -11,12 +11,12 @@ One command. One report. An exit code your pipeline can act on — and logs that
 </a>
 
 [![Release](https://img.shields.io/badge/release-v1.0.0-79a8ff?style=flat-square)](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases)
-[![Tests](https://img.shields.io/badge/tests-171%20passing-6fd08c?style=flat-square)](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod)
+[![Tests](https://img.shields.io/badge/tests-167%20passing-6fd08c?style=flat-square)](TEST-REPORT-v1.0.0.md)
 [![Platforms](https://img.shields.io/badge/Windows%20x64%20%C2%B7%20Linux%20x64%20%C2%B7%20macOS%20arm64-official%20builds-7d8db0?style=flat-square)](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases)
 [![License](https://img.shields.io/badge/repo%20content-Apache--2.0-e5c07b?style=flat-square)](LICENSE)
 [![Privacy](https://img.shields.io/badge/logs-never%20leave%20your%20machine-c792ea?style=flat-square)](#-faq)
 
-[Live page](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/) · [Sample reports](#-evidence-you-can-hand-to-auditors) · [Get a license](#-pricing--license)
+[Live page](https://vmzhelifonov-hub.github.io/FIXSessionDiff-prod/) · [Sample reports](#-evidence-you-can-hand-to-auditors) · [Try free](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest) · [Get a license](#-pricing--license)
 
 </div>
 
@@ -36,13 +36,20 @@ $ echo exit code: 1
 
 ## Quickstart
 
-Download the archive for your system from [releases](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases), unzip, load the 35-day demo license from `examples/demo/demo-license.json`, and run:
+Download two files from the [latest release](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases/latest):
+
+- `fixsession-v1.0.0-<your-platform>.zip|tar.gz` — the binary (Windows x64, Linux x64, or macOS Apple silicon)
+- `demo-sessions.zip` — the demo license plus three pairs of demo session logs (`pass/`, `fail/`, `inc/`)
+
+Unpack both into one directory and run:
 
 ```text
-fixsession diff baseline.raw candidate.raw --license demo-license.json --report report.html
+fixsession diff pass\baseline.raw pass\candidate.raw --license demo-license.json --report pass.html
+fixsession diff fail\baseline.raw fail\candidate.raw --license demo-license.json --report fail.html
+fixsession diff inc\baseline.raw inc\candidate.raw --license demo-license.json --report inc.html
 ```
 
-That single line writes a self-contained HTML report and exits with a code CI can gate on. Same inputs → **byte-identical** report, every time.
+(On Linux/macOS use `/` separators and `./fixsession`.) Each run prints a one-line verdict and exits with 0, 1 or 2; the reports are self-contained HTML that render offline. The demo license is not locked to the fixtures — run it on your own session logs. Same inputs → **byte-identical** report, every time.
 
 ## Verdicts & exit codes
 
@@ -57,7 +64,7 @@ That single line writes a self-contained HTML report and exits with a code CI ca
 
 ## Evidence you can hand to auditors
 
-The report embeds tool version, profile and a SHA-256 of the exact configuration — and every finding carries a JSON path you can re-verify yourself:
+Every report pins the SHA-256 of both compared inputs, the tool version, and the ruleset profile (with its own hash) — and every finding carries a JSON path you can re-verify yourself. The JSON report additionally records the SHA-256 of the exact configuration (`config_sha256`):
 
 ```json
 {
@@ -134,19 +141,21 @@ Nasdaq INET FIX 4.2 session logs, deeply. Additional venues are roadmap items, n
 
 <details>
 <summary><b>How is it tested?</b></summary>
-171 automated tests cover parsing, alignment, verdict logic, licensing and report generation — run on every commit in CI.
+167 automated tests cover parsing, alignment, verdict logic, licensing and report generation — run on every commit in CI. The full, verbatim test report for v1.0.0 is published in this repository: <a href="TEST-REPORT-v1.0.0.md">TEST-REPORT-v1.0.0.md</a>.
 </details>
 
 <details>
 <summary><b>How does the subscription work?</b></summary>
-$517.86 per month, per organization: all updates included, internal use on any number of your machines, support via GitHub. A 35-day demo license ships with every release.
+$517.86 per month, per organization: all updates included, internal use on any number of your machines, support via GitHub. A free demo license ships with every release.
 </details>
 
 ## Reproducibility
 
 Everything on this page is generated from the real binary, not mocked:
 
-- `reports/` — outputs of `fixsession diff` on the synthetic demo sessions from the product repo (`examples/demo/pass|fail|inconclusive`); regenerate with `run.bat` / `run.sh` and get byte-identical files.
+- [Releases](https://github.com/vmzhelifonov-hub/FIXSessionDiff-prod/releases) — signed binaries for all three platforms, the demo license and the demo session pairs (`demo-sessions.zip`), and `checksums.txt` with the SHA-256 of every artifact.
+- [TEST-REPORT-v1.0.0.md](TEST-REPORT-v1.0.0.md) — verbatim `cargo test --workspace`, clippy and fmt output for the exact source tree that produced the v1.0.0 binaries (167 tests, 0 failed).
+- `reports/` — outputs of `fixsession diff` on those same demo sessions; regenerate them with the release binary and get byte-identical files.
 - `demos/*.tape` — [VHS](https://github.com/charmbracelet/vhs) scripts that record every GIF on this page from the actual CLI: `vhs demos/hero.tape`.
 
 ## Pricing & license
@@ -159,7 +168,7 @@ All updates included · unlimited internal machines · offline by design
 
 <a href="https://app.lava.top/products/6cbb5bd8-5ae7-45ba-92aa-a0a953295bfc/c5b1f74b-6815-49a1-b704-f32f8b183edd"><img src="https://img.shields.io/badge/Buy%20a%20license-via%20Lava.top-6fd08c?style=for-the-badge" alt="Buy a license via Lava.top"></a>
 
-Or start with the 35-day demo license bundled with every release.
+Or start free: a demo license is bundled with every release.
 
 </div>
 
