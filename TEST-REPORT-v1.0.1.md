@@ -7,7 +7,7 @@ This file is a verbatim record of the quality-gate commands run against the exac
 | | |
 |---|---|
 | Date | 2026-12-18 |
-| Source commit | `4ed58728c2eb024e6e5385ad1612b3c0606d6aff` (tag `v1.0.1`) |
+| Source commit | `3e0d96b55db93724f64014aa72b4f9635b705a14` (tag `v1.0.1`) |
 | Working tree | clean (`git status --porcelain` empty) |
 | OS | Windows 11 Pro for Workshops, x64 |
 | Rust | `rustc 1.91.1 (ed61e7d7e 2025-11-07)`, `cargo 1.91.1 (ea2d97820 2025-10-10)` |
