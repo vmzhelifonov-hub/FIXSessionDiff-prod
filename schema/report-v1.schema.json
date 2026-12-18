@@ -1020,14 +1020,15 @@
         },
         "subject": {
           "type": "string",
-          "pattern": "^(?:run|g[1-9][0-9]*|(?:baseline|candidate):[sop][1-9][0-9]*(?:\\|candidate:[sop][1-9][0-9]*)?)$",
+          "pattern": "^(?:run|pair|baseline|candidate|g[1-9][0-9]*|(?:baseline|candidate):[sop][1-9][0-9]*(?:\\|candidate:[sop][1-9][0-9]*)?)$",
           "maxLength": 80
         },
         "scope": {
           "enum": [
             "baseline",
             "candidate",
-            "pair"
+            "pair",
+            "run"
           ]
         },
         "path": {
@@ -1061,8 +1062,8 @@
         },
         "hint": {
           "type": "string",
-          "pattern": "^[a-z_]+$",
-          "maxLength": 64
+          "minLength": 1,
+          "maxLength": 200
         },
         "evidence": {
           "type": "array",
