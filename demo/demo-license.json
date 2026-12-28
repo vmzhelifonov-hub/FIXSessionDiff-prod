@@ -1,9 +1,9 @@
 {
   "client_id": "demo",
-  "expires": "2027-01-25",
+  "expires": "2027-02-01",
   "licensee": "FIXSessionDiff Demo",
   "product": "fixsession",
   "schema": "fixsession-license-v1",
-  "signature": "95ac391af2e1aefaa24d13f1d4c42eadf4548e704a51a1ac1071a56a4d514dc6a1ca4171640fd29febbfca1769e4250532a8468b0539efbd3c545e12ae856306",
+  "signature": "fecdb1971b5afe9da12b9c218fd8cf3789eb45b0661cc6680bd4dbd2d334982199636f6abb607ff5d4bd5e1ece49b037849cd1ae800a7a70cea08bd1aa06360e",
   "version_scope": "1"
 }
